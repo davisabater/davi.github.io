@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Capybara AR — Visualizador 3D e Realidade Aumentada</title>
+    <link rel="stylesheet" type="text/css" href="sla.css">
+
+    <!-- Importmap: resolve os imports "nus" (from 'three') para URLs reais de CDN -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+        }
+    }
+    </script>
+
+    <!-- Biblioteca leve de geração de QR Code (client-side) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+    <!-- Imagem ao vivo da câmera traseira, usada pelo modo de RA alternativo
+         (getUserMedia) em navegadores sem suporte a WebXR, como o Safari/iOS -->
+    <video id="camera-feed" autoplay playsinline muted></video>
+
+    <div id="info">Capybara 3D — arraste para girar, scroll para zoom</div>
+    <div id="loading">Carregando modelo... 0%</div>
+
+    <!-- Aviso exibido quando o dispositivo/navegador não suporta WebXR RA -->
+    <div id="ar-warning"></div>
+
+    <!-- O botão "Ver em RA" (ARButton do three.js) é injetado aqui via JS -->
+    <div id="ar-button-container"></div>
+
+    <!-- Botão da RA alternativa (câmera + orientação do aparelho), usado
+         quando o WebXR não está disponível -->
+    <div id="ar-fallback-container">
+        <button id="ar-fallback-button">Ativar RA pela câmera</button>
+    </div>
+
+    <!-- Controles exibidos durante a sessão de RA alternativa -->
+    <div id="ar-fallback-hud">
+        <button id="ar-fallback-place">Reposicionar capivara</button>
+        <button id="ar-fallback-exit">Sair da RA</button>
+    </div>
+
+    <!-- Botão flutuante para abrir o painel de QR Code -->
+    <button id="qr-toggle" aria-label="Mostrar QR Code de acesso">
+        <span class="qr-toggle-icon">▦</span>
+        <span>Abrir no celular</span>
+    </button>
+
+    <!-- Painel com o QR Code apontando para esta mesma página -->
+    <div id="qr-panel">
+        <div class="qr-card">
+            <button id="qr-close" aria-label="Fechar">×</button>
+            <h2>Escaneie para abrir no celular</h2>
+            <p>Aponte a câmera do seu smartphone para o QR Code. No Android, use o Chrome para acessar a Realidade Aumentada.</p>
+            <div id="qrcode"></div>
+            <p id="qr-url" class="qr-url"></p>
+            <p class="qr-note">A página precisa estar hospedada em HTTPS (ou aberta via localhost) para a câmera e a RA funcionarem.</p>
+        </div>
+    </div>
+
+    <!-- type="module" é obrigatório porque app.js usa import/export -->
+    <script type="module" src="app.js"></script>
+</body>
+</html>
